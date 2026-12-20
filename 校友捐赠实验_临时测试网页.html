@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校友捐赠实验｜临时测试页面</title>
+<style>
+:root{--blue:#2463eb;--ink:#1f2937;--muted:#64748b;--line:#e5e7eb;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:720px;margin:36px auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 8px 28px rgba(15,23,42,.06)}
+.badge{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+h1{font-size:26px;margin:18px 0 8px}.sub{color:var(--muted);line-height:1.7;margin:0 0 24px}
+.panel{border:1px dashed #94a3b8;border-radius:16px;background:#f8fafc;padding:22px;text-align:center}
+.qr{width:210px;height:210px;margin:8px auto 16px;background:white;border:8px solid white;display:grid;grid-template-columns:repeat(21,1fr);grid-template-rows:repeat(21,1fr);gap:1px;box-shadow:0 0 0 1px #e2e8f0}
+.cell{background:#111827}.cell.off{background:#fff}.fake-label{font-size:12px;color:#b91c1c;font-weight:800;letter-spacing:1px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.item{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px}.label{font-size:12px;color:var(--muted);margin-bottom:6px}.value{font-weight:700;overflow-wrap:anywhere}
+.notice{margin-top:22px;padding:14px 16px;background:#eff6ff;border-radius:12px;color:#1e40af;line-height:1.65;font-size:14px}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin:18px 0}
+@media(max-width:520px){.wrap{margin:12px auto;padding:12px}.card{padding:22px}.info{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="card">
+<span class="badge">技术测试页面 · 非正式捐赠</span>
+<h1>校友捐赠实验测试</h1>
+<p class="sub">此页面仅用于验证专属编号参数传递及页面跳转，不代表山东大学或任何基金会的正式捐赠页面。</p>
+<section class="panel">
+<div class="fake-label">虚拟二维码｜不可扫描｜不可付款</div>
+<div class="qr" id="fakeQr" aria-label="不可扫描的装饰性虚拟二维码"></div>
+<strong>模拟收款码展示区域</strong>
+<p class="sub" style="margin:8px 0 0">正式测试时再替换为经授权的测试收款入口。当前不会发起支付。</p>
+</section>
+<section class="info">
+<div class="item"><div class="label">接收到的校友编号（URL 参数 alumni_id）</div><div class="value" id="alumniId">未传入</div></div>
+<div class="item"><div class="label">页面访问时间（本地设备时间）</div><div class="value" id="visitTime">读取中…</div></div>
+</section>
+<div class="notice"><b>测试说明：</b>请分别使用带有 <code>?alumni_id=A001</code> 和 <code>?alumni_id=A002</code> 的链接打开本页，检查页面是否显示对应编号。此页面只显示浏览器收到的参数；它本身不提供可靠的服务器端扫码统计，也不记录支付订单。</div>
+</main><footer>临时测试文件 · 请勿用于真实募捐或收款</footer></div>
+<script>
+const params=new URLSearchParams(location.search);
+const id=params.get('alumni_id');
+document.getElementById('alumniId').textContent=id ? id : '未传入（请检查链接参数）';
+document.getElementById('visitTime').textContent=new Date().toLocaleString('zh-CN',{hour12:false});
+// Create a decorative, deliberately non-standard pattern; it is not a real QR code.
+const grid=document.getElementById('fakeQr');
+let seed=20261220; function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+for(let i=0;i<441;i++){const d=document.createElement('div');d.className='cell'+(rnd()>.48?'':' off');grid.appendChild(d);}
+</script>
+</body>
+</html>
